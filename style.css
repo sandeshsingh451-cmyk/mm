@@ -1,0 +1,265 @@
+
+/* Applies to all elements */
+* {
+    box-sizing: border-box;
+}
+
+/* Styles the entire webpage */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 15px;
+
+    /* Creates two columns */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Removes main as a visual grid container */
+main {
+    display: contents;
+}
+
+/* Styles the top header */
+header {
+    grid-column: 1;
+    background-color: #203e63;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 8px;
+    margin: 0;
+}
+
+/* Styles the main heading */
+header h1 {
+    margin: 5px;
+}
+
+/* Styles the navigation menu */
+nav {
+    grid-column: 1;
+    background-color: #203e63;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* Styles navigation links */
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    padding: 8px;
+}
+
+/* Changes link appearance when hovering */
+nav a:hover {
+    background-color: #527da8;
+    border-radius: 5px;
+}
+
+/* Styles all content sections */
+section {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #d5dfe8;
+    border-radius: 8px;
+    margin: 0;
+}
+
+/* Places About, Education and Interests on the left */
+#about,
+#education,
+#interests {
+    grid-column: 1;
+}
+
+/* Places Contact on the right */
+#contact {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+}
+
+/* Gives section headings a blue colour */
+section h2 {
+    color: #203e63;
+    margin-top: 0;
+}
+
+/* Styles the profile image */
+#about img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 15px 0;
+}
+
+/* Styles the education table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Styles table headings and cells */
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+/* Gives table headings a background colour */
+th {
+    background-color: #203e63;
+    color: white;
+}
+
+/* Adds alternate colour to table rows */
+tbody tr:nth-child(even) {
+    background-color: #f0f4f8;
+}
+
+/* Displays hobbies and goals in two columns */
+#interests {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Makes the Interests and Goals heading occupy both columns */
+#interests h2 {
+    grid-column: 1 / -1;
+}
+
+/* Removes unnecessary spacing from lists */
+#interests ul,
+#interests ol {
+    padding-left: 25px;
+    margin-top: 5px;
+}
+
+/* Styles the form */
+form {
+    width: 100%;
+}
+
+/* Styles form labels */
+label {
+    display: inline-block;
+    margin-bottom: 6px;
+}
+
+/* Styles text, email and telephone inputs */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+/* Changes input appearance when clicked */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border: 2px solid #326da5;
+    background-color: #f0f7ff;
+}
+
+/* Styles radio button and checkbox groups */
+fieldset {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+/* Styles the fieldset title */
+legend {
+    color: #203e63;
+    font-weight: bold;
+}
+
+/* Keeps radio buttons and checkboxes at their natural size */
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin: 5px;
+}
+
+/* Styles the Send button */
+button {
+    background-color: #203e63;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Changes button colour when hovering */
+button:hover {
+    background-color: #527da8;
+}
+
+/* Adds hover effect to content cards */
+section:hover {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Styles the footer */
+footer {
+    grid-column: 2;
+    grid-row: 6;
+    background-color: #d9e4f5;
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* Makes the layout responsive on smaller screens */
+@media (max-width: 700px) {
+
+    /* Changes the page into one column */
+    body {
+        grid-template-columns: 1fr;
+    }
+
+    /* Places all elements in the single column */
+    header,
+    nav,
+    #about,
+    #education,
+    #interests,
+    #contact,
+    footer {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    /* Stacks hobbies and goals vertically */
+    #interests {
+        grid-template-columns: 1fr;
+    }
+
+    #interests h2 {
+        grid-column: 1;
+    }
+
+    /* Allows navigation links to wrap */
+    nav {
+        line-height: 2;
+    }
+}
